@@ -1,0 +1,17 @@
+[Unit]
+Description=ALEGRO Hexapod Autonomous Vision Service (UDP Korban)
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=astrai
+WorkingDirectory=/home/astrai/yolo_krsri
+ExecStart=/bin/bash /home/astrai/yolo_krsri/start_krsri_auto.sh --headless
+Restart=always
+RestartSec=2s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
